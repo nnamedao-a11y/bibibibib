@@ -70,41 +70,40 @@ const InsightsPage = () => {
   }[scope];
 
   return (
-    <div className="min-h-screen bg-zinc-50 pb-12" data-testid="insights-page">
-      {/* Page Header (scrolls away with content — not sticky to avoid overlapping content as user scrolls) */}
-      <div className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto max-w-[1600px] px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <ChartPie size={22} weight="duotone" className="text-zinc-900" />
-                <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl" style={{ fontFamily: 'Mazzard, Mazzard H, system-ui, sans-serif' }}>{t('ins_title')}</h1>
-                <span data-testid="insights-scope-badge" className="ml-1 inline-flex items-center rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-zinc-600">{scopeBadge.label}</span>
-              </div>
-              <p className="mt-0.5 text-xs text-zinc-500">{scopeBadge.explainer}</p>
+    <div className="min-h-screen bg-[#FAFAFA] p-6 pb-12" data-testid="insights-page">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <ChartPie size={20} weight="bold" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight" style={{ fontFamily: 'Mazzard, Mazzard H, system-ui, sans-serif' }}>{t('ins_title')}</h1>
+              <span data-testid="insights-scope-badge" className="inline-flex items-center rounded-md border border-[#E4E4E7] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#52525B]">{scopeBadge.label}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="inline-flex rounded-lg bg-zinc-100 p-0.5" data-testid="insights-period-selector">
-                {[
-                  { d: 7,  k: 'ins_period_7d' },
-                  { d: 30, k: 'ins_period_30d' },
-                  { d: 90, k: 'ins_period_90d' },
-                ].map(({ d, k }) => (
-                  <button key={d} onClick={() => setPeriod(d)} className={`px-3 py-1.5 text-xs font-medium ${period===d?'rounded-md bg-white text-zinc-900 shadow-sm':'text-zinc-600'}`}>{t(k)}</button>
-                ))}
-              </div>
-            </div>
+            <p className="mt-0.5 text-[12px] text-[#71717A]">{scopeBadge.explainer}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="bg-white border border-[#E4E4E7] rounded-xl p-1 inline-flex" data-testid="insights-period-selector">
+            {[
+              { d: 7,  k: 'ins_period_7d' },
+              { d: 30, k: 'ins_period_30d' },
+              { d: 90, k: 'ins_period_90d' },
+            ].map(({ d, k }) => (
+              <button key={d} onClick={() => setPeriod(d)} className={`px-3 py-1.5 text-[12px] font-semibold rounded-lg transition-colors ${period===d?'bg-[#18181B] text-white':'text-[#52525B] hover:bg-[#FAFAFA]'}`}>{t(k)}</button>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6 lg:px-8">
+      <div>
         {/* KPI Strip */}
         <OverviewKpiStrip period={period} role={role} onJumpTo={jumpTo} />
 
         {/* Tabs */}
         <div className="mt-5 overflow-x-auto" data-testid="insights-vertical-tabs">
-          <div className="inline-flex min-w-full gap-1 rounded-xl border border-zinc-200 bg-white p-1 shadow-sm">
+          <div className="inline-flex min-w-full gap-1 rounded-2xl border border-[#E4E4E7] bg-white p-1">
             {allowed.map(k => {
               const meta = TAB_META[k];
               const Icon = meta.icon;

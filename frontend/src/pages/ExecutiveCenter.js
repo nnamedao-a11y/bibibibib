@@ -143,7 +143,7 @@ export default function ExecutiveCenter() {
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#18181B] to-[#27272A] text-white flex items-center justify-center shadow-lg"><Crown size={22} weight="bold" /></div>
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center flex-shrink-0"><Crown size={20} weight="bold" /></div>
           <div>
             <h1 className="text-2xl font-bold text-[#18181B]">Executive Center</h1>
             <p className="text-[12px] text-[#71717A]">Owner dashboard — today · forecast · bottlenecks · risks · team</p>

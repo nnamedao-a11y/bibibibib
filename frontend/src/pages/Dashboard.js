@@ -148,13 +148,18 @@ const Dashboard = () => {
     >
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 lg:mb-8">
-        <div className="flex-1 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#18181B] break-words" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>
-            {t('controlPanel')}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#71717A] mt-1 break-words">
-            {t('updated')}: {new Date(masterData.generatedAt).toLocaleString(lang === 'uk' ? getLocale() : 'en-US')}
-          </p>
+        <div className="flex items-start gap-3 flex-1 min-w-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <ChartPie size={20} weight="bold" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-2xl font-bold tracking-tight text-[#18181B] break-words leading-tight" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>
+              {t('controlPanel')}
+            </h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5 break-words">
+              {t('updated')}: {new Date(masterData.generatedAt).toLocaleString(lang === 'uk' ? getLocale() : 'en-US')}
+            </p>
+          </div>
         </div>
         
         {/* Period Selector — canonical platform segmented control */}

@@ -31,6 +31,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { API_URL, useAuth } from '../App';
+import { PageHeader, PageTabs, HeaderActionButton } from '../components/ui/PageHeader';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────
 const fmt = (n, ccy = 'EUR') => {
@@ -288,46 +289,22 @@ const Finance360 = () => {
       initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
       data-testid="finance360-page"
-      className="space-y-4"
+      className="min-h-screen bg-[#FAFAFA] p-6 space-y-4"
     >
-      {/* Title row */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-[#18181B]" data-testid="finance360-title">Finance 360</h1>
-          <p className="text-[12px] text-[#71717A]">
-            {overview?.scope?.all
-              ? 'Company-wide scope (admin)'
-              : `Scoped to ${overview?.scope?.managers || 0} manager(s)`}
-          </p>
-        </div>
-        <button
-          onClick={refreshAll}
-          className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#52525B] hover:text-[#18181B]"
-          data-testid="finance360-refresh"
-        >
-          <ArrowsClockwise size={14} weight="bold" /> Refresh
-        </button>
-      </div>
+      <PageHeader
+        icon={Wallet}
+        title="Finance 360"
+        subtitle={overview?.scope?.all
+          ? 'Company-wide scope (admin)'
+          : `Scoped to ${overview?.scope?.managers || 0} manager(s)`}
+        actions={<HeaderActionButton icon={ArrowsClockwise} label="Refresh" onClick={refreshAll} testId="finance360-refresh" />}
+        testId="finance360-header"
+      />
 
-      {/* Tabs */}
-      <div className="bg-white border border-[#E4E4E7] rounded-2xl">
-        <div className="flex items-center gap-1 px-2 border-b border-[#E4E4E7] overflow-x-auto">
-          {TABS.map((tt) => {
-            const Icon = tt.icon;
-            const active = tab === tt.key;
-            return (
-              <button
-                key={tt.key} onClick={() => setTab(tt.key)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 text-[12px] font-semibold border-b-2 whitespace-nowrap ${active ? 'border-[#18181B] text-[#18181B]' : 'border-transparent text-[#71717A] hover:text-[#18181B]'}`}
-                data-testid={`finance360-tab-${tt.key}`}
-              >
-                <Icon size={14} weight="bold" /> {tt.label}
-              </button>
-            );
-          })}
-        </div>
+      <PageTabs tabs={TABS} active={tab} onChange={setTab} testId="finance360-tabs" />
 
-        <div className="p-4 space-y-4">
+      <div className="space-y-4">
+        <div className="p-0 space-y-4">
           {/* ───────────── OVERVIEW ───────────── */}
           {tab === 'overview' ? (
             loadingOverview && !overview ? (

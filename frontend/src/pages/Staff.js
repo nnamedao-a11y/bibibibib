@@ -14,7 +14,8 @@ import {
   Phone,
   CheckCircle,
   Warning,
-  Clock
+  Clock,
+  UsersThree,
 } from '@phosphor-icons/react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
@@ -244,11 +245,16 @@ const Staff = () => {
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-[#18181B]" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>
-            {t('staffTitle')}
-          </h1>
-          <p className="text-sm text-[#71717A] mt-1">{t('teamManagement')}</p>
+        <div className="flex items-start gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <UsersThree size={20} weight="bold" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>
+              {t('staffTitle')}
+            </h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5">{t('teamManagement')}</p>
+          </div>
         </div>
         <button 
           onClick={() => { resetForm(); setShowModal(true); }} 

@@ -1,26 +1,26 @@
 [
   {
-    "content": "Verify backend login for all 4 accounts via /api/auth/login + /api/customer-auth/login",
+    "content": "Анализ Executive Center: убедиться что логика работает и данные подгружаются",
     "status": "completed"
   },
   {
-    "content": "Test Wave 19 customer-portal endpoints (frozen contract: 12 endpoints)",
+    "content": "Создать reusable <PageHeader> + <PageTabs> компонент",
     "status": "completed"
   },
   {
-    "content": "Visual smoke test of admin/manager/teamlead/customer cabinets via Playwright",
+    "content": "Wave-360 + Centers (Operations/Forecasting/Finance/Delivery/Action/Notification/Executive/Contract/CustomerPortal) - PageHeader applied",
     "status": "completed"
   },
   {
-    "content": "Run backend_test_wave19.py to confirm Wave 19 invariants (65/65 PASS)",
+    "content": "Old admin pages (Dashboard, Leads, Customers, Deals, Tasks, Staff, Calculator, Settings, Insights) - unified icon block",
     "status": "completed"
   },
   {
-    "content": "Check logic of cross-cutting Wave 19 admin shell + sidebar entries",
+    "content": "Visual verification of all unified pages",
     "status": "completed"
   },
   {
-    "content": "Final summary with cabinet access status",
+    "content": "Final report",
     "status": "completed"
   }
 ]

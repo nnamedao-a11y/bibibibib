@@ -29,6 +29,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { API_URL } from '../App';
+import { PageHeader, PageTabs, HeaderActionButton } from '../components/ui/PageHeader';
 
 const fmtN  = (n) => new Intl.NumberFormat('en-US').format(Number(n || 0));
 const fmtDT = (iso) => {
@@ -283,58 +284,50 @@ export default function NotificationCenter() {
   }, [inbox]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
-      {/* ── header ──────────────────────────────────────────────── */}
-      <div className="bg-white border-b border-[#E4E4E7]">
-        <div className="max-w-[1600px] mx-auto px-6 py-5">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#71717A] font-bold">
-                <BellRinging size={14} weight="fill" /> Wave 18 · Communication & Notification Center
-              </div>
-              <h1 className="text-[28px] font-bold text-[#18181B] mt-1 flex items-center gap-3">
-                Notification Center
-                {(inboxKpi.unread > 0) && (
-                  <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-full bg-red-500 text-white text-xs font-bold">
-                    {inboxKpi.unread}
-                  </span>
-                )}
-              </h1>
-              <p className="text-sm text-[#52525B] mt-1">
-                Risk → Action → <strong>Notification</strong> → Escalation → Resolution → Analytics.
-                Driven by the Action lifecycle (Wave 17). SLA engine auto-promotes overdue work up
-                the chain (24h owner · 72h team lead · 7d admin).
-              </p>
-            </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <button
-                onClick={() => navigate('/admin/actions')}
-                data-testid="notif-go-actions"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#E4E4E7] text-sm font-medium text-[#18181B] hover:bg-[#FAFAFA]"
-              >
-                <Lightning size={14} weight="bold" /> Action Center
-              </button>
-              <button
-                onClick={runEscalationScan}
-                disabled={loading.scan}
-                data-testid="notif-run-scan"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#18181B] text-white text-sm font-medium hover:bg-[#27272A] disabled:opacity-50"
-              >
-                <ShieldCheck size={14} weight="bold" /> {loading.scan ? 'Scanning…' : 'Run SLA Scan'}
-              </button>
-            </div>
-          </div>
+    <div className="min-h-screen bg-[#FAFAFA] p-6" data-testid="notification-center-page">
+      <PageHeader
+        icon={BellRinging}
+        title={(
+          <span className="inline-flex items-center gap-3">
+            Notification Center
+            {(inboxKpi.unread > 0) && (
+              <span className="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-bold">
+                {inboxKpi.unread}
+              </span>
+            )}
+          </span>
+        )}
+        subtitle="Risk → Action → Notification → Escalation → Resolution → Analytics · SLA engine auto-promotes overdue work (24h owner · 72h team lead · 7d admin)"
+        actions={(
+          <>
+            <HeaderActionButton
+              icon={Lightning}
+              label="Action Center"
+              onClick={() => navigate('/admin/actions')}
+              testId="notif-go-actions"
+            />
+            <HeaderActionButton
+              icon={ShieldCheck}
+              label={loading.scan ? 'Scanning…' : 'Run SLA Scan'}
+              onClick={runEscalationScan}
+              variant="primary"
+              disabled={loading.scan}
+              testId="notif-run-scan"
+            />
+          </>
+        )}
+        testId="notification-center-header"
+      />
 
-          <div className="mt-4 flex items-center gap-2">
-            {TABS.map((t) => (
-              <TabButton key={t.key} tab={t} active={tab === t.key} onClick={() => setTabAndUrl(t.key)} />
-            ))}
-          </div>
-        </div>
-      </div>
+      <PageTabs
+        tabs={TABS}
+        active={tab}
+        onChange={(k) => setTabAndUrl(k)}
+        testId="notification-center-tabs"
+      />
 
       {/* ── tab content ─────────────────────────────────────────── */}
-      <div className="max-w-[1600px] mx-auto px-6 py-6">
+      <div className="space-y-6">
         {tab === 'inbox' && (
           <InboxTab
             data={inbox} kpi={inboxKpi}

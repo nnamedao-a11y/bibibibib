@@ -90,9 +90,14 @@ const Settings = () => {
 
   return (
     <motion.div data-testid="settings-page" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-[#18181B]" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>{t('settingsTitle')}</h1>
-        <p className="text-sm text-[#71717A] mt-1">{t('settingsSubtitle')}</p>
+      <div className="flex items-start gap-3 mb-8">
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <Gear size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>{t('settingsTitle')}</h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5">{t('settingsSubtitle')}</p>
+        </div>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">

@@ -113,9 +113,14 @@ const Deals = () => {
   return (
     <motion.div data-testid="deals-page" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 lg:mb-8">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#18181B]" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>{t('dealsTitle')}</h1>
-          <p className="text-xs sm:text-sm text-[#71717A] mt-1">{t('salesPipeline')}</p>
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <Package size={20} weight="bold" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight" style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>{t('dealsTitle')}</h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5">{t('salesPipeline')}</p>
+          </div>
         </div>
         <button onClick={() => { resetForm(); setShowModal(true); }} className="btn-primary w-full sm:w-auto" data-testid="create-deal-btn">
           <Plus size={18} weight="bold" />{t('newDeal')}

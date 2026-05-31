@@ -16,10 +16,11 @@ import { toast } from 'sonner';
 import {
   ChartLine, ArrowsClockwise, Warning, UsersThree, ClockCounterClockwise,
   Lifebuoy, TrendUp, Heartbeat, CurrencyEur, ReceiptX, Truck, Lightning,
-  ArrowSquareOut, Flag, Users,
+  ArrowSquareOut, Flag, Users, ChartPieSlice,
 } from '@phosphor-icons/react';
 
 import { API_URL } from '../App';
+import { PageHeader, PageTabs, HeaderActionButton } from '../components/ui/PageHeader';
 
 const fmt = (n, ccy = 'EUR') => {
   const num = Number(n || 0);
@@ -130,37 +131,23 @@ const Operations360 = () => {
 
   return (
     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}
-                className="space-y-4" data-testid="operations360-page">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-[#18181B]" data-testid="operations360-title">Operations 360</h1>
-          <p className="text-[12px] text-[#71717A]">
-            {dashboard?.scope?.all
-              ? 'Company-wide scope (admin)'
-              : `Scoped to ${dashboard?.scope?.managers || 0} manager(s)`}
-          </p>
-        </div>
-        <button onClick={refreshAll} className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#52525B] hover:text-[#18181B]" data-testid="operations360-refresh">
-          <ArrowsClockwise size={14} weight="bold" /> Refresh
-        </button>
-      </div>
+                className="min-h-screen bg-[#FAFAFA] p-6 space-y-4" data-testid="operations360-page">
+      <PageHeader
+        icon={ChartPieSlice}
+        title="Operations 360"
+        subtitle={dashboard?.scope?.all
+          ? 'Company-wide scope (admin)'
+          : `Scoped to ${dashboard?.scope?.managers || 0} manager(s)`}
+        actions={
+          <HeaderActionButton icon={ArrowsClockwise} label="Refresh" onClick={refreshAll} testId="operations360-refresh" />
+        }
+        testId="operations360-header"
+      />
 
-      <div className="bg-white border border-[#E4E4E7] rounded-2xl">
-        <div className="flex items-center gap-1 px-2 border-b border-[#E4E4E7] overflow-x-auto">
-          {TABS.map((tt) => {
-            const Icon = tt.icon;
-            const active = tab === tt.key;
-            return (
-              <button key={tt.key} onClick={() => setTab(tt.key)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 text-[12px] font-semibold border-b-2 whitespace-nowrap ${active ? 'border-[#18181B] text-[#18181B]' : 'border-transparent text-[#71717A] hover:text-[#18181B]'}`}
-                data-testid={`operations360-tab-${tt.key}`}>
-                <Icon size={14} weight="bold" /> {tt.label}
-              </button>
-            );
-          })}
-        </div>
+      <PageTabs tabs={TABS} active={tab} onChange={setTab} testId="operations360-tabs" />
 
-        <div className="p-4 space-y-4">
+      <div className="space-y-4">
+        <div className="p-0 space-y-4">
           {/* ====== DASHBOARD ====== */}
           {tab === 'dashboard' ? (
             loading.dashboard && !dashboard ? (
