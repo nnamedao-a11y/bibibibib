@@ -1,0 +1,34 @@
+[
+  {
+    "content": "Backup existing /app .env files",
+    "status": "completed"
+  },
+  {
+    "content": "Copy repo from /tmp/bbbiii2 to /app",
+    "status": "completed"
+  },
+  {
+    "content": "Restore .env with required keys (JWT_SECRET, DB_NAME)",
+    "status": "completed"
+  },
+  {
+    "content": "Install backend Python dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Install frontend yarn dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Restart supervisor services",
+    "status": "completed"
+  },
+  {
+    "content": "Verify backend health and frontend loads",
+    "status": "completed"
+  },
+  {
+    "content": "Run smoke test of admin login + key endpoints",
+    "status": "completed"
+  }
+]
