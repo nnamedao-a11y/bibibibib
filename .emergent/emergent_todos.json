@@ -1,34 +1,26 @@
 [
   {
-    "content": "Backup existing /app .env files",
+    "content": "Verify backend login for all 4 accounts via /api/auth/login + /api/customer-auth/login",
     "status": "completed"
   },
   {
-    "content": "Copy repo from /tmp/bbbiii2 to /app",
+    "content": "Test Wave 19 customer-portal endpoints (frozen contract: 12 endpoints)",
     "status": "completed"
   },
   {
-    "content": "Restore .env with required keys (JWT_SECRET, DB_NAME)",
+    "content": "Visual smoke test of admin/manager/teamlead/customer cabinets via Playwright",
     "status": "completed"
   },
   {
-    "content": "Install backend Python dependencies",
+    "content": "Run backend_test_wave19.py to confirm Wave 19 invariants (65/65 PASS)",
     "status": "completed"
   },
   {
-    "content": "Install frontend yarn dependencies",
+    "content": "Check logic of cross-cutting Wave 19 admin shell + sidebar entries",
     "status": "completed"
   },
   {
-    "content": "Restart supervisor services",
-    "status": "completed"
-  },
-  {
-    "content": "Verify backend health and frontend loads",
-    "status": "completed"
-  },
-  {
-    "content": "Run smoke test of admin login + key endpoints",
+    "content": "Final summary with cabinet access status",
     "status": "completed"
   }
 ]
