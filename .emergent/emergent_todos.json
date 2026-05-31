@@ -1,26 +1,22 @@
 [
   {
-    "content": "Анализ Executive Center: убедиться что логика работает и данные подгружаются",
+    "content": "Unify SectionTabs to PageTabs spec (cascades to Legal, Settings, KPIDashboard, ControlSubNav)",
     "status": "completed"
   },
   {
-    "content": "Создать reusable <PageHeader> + <PageTabs> компонент",
+    "content": "Apply unified header to Legal, Ringostat, System, Security, AdminSettings, ParserControl/Logs/TestLab/Settings, TrackingLayout",
     "status": "completed"
   },
   {
-    "content": "Wave-360 + Centers (Operations/Forecasting/Finance/Delivery/Action/Notification/Executive/Contract/CustomerPortal) - PageHeader applied",
+    "content": "Visual verification of unified pages",
     "status": "completed"
   },
   {
-    "content": "Old admin pages (Dashboard, Leads, Customers, Deals, Tasks, Staff, Calculator, Settings, Insights) - unified icon block",
-    "status": "completed"
+    "content": "Setup git remote to new repo and push",
+    "status": "in_progress"
   },
   {
-    "content": "Visual verification of all unified pages",
-    "status": "completed"
-  },
-  {
-    "content": "Final report",
-    "status": "completed"
+    "content": "Final summary",
+    "status": "pending"
   }
 ]

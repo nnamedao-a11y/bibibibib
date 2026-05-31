@@ -72,11 +72,16 @@ export default function ParserSettings() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[#18181B]">{t('adm_parser_settings')}</h1>
-        <p className="text-sm text-[#71717A] mt-1">
-          {t('adm3_7a3213d678')}
-        </p>
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <Browser size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-[#18181B] leading-tight">{t('adm_parser_settings')}</h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5">
+            {t('adm3_7a3213d678')}
+          </p>
+        </div>
       </div>
 
       {/* Download card */}

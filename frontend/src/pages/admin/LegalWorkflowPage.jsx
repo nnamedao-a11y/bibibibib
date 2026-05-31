@@ -140,15 +140,15 @@ export default function LegalWorkflowPage() {
       className="space-y-6"
     >
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
-          <Scales size={18} weight="duotone" />
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <Scales size={20} weight="bold" />
         </div>
         <div className="flex-1 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#18181B] leading-tight break-words"
+          <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight break-words"
               style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}>
             {t('legalAndPipelineWorkflow')}
           </h1>
-          <p className="text-xs sm:text-sm text-[#71717A] mt-1 break-words">
+          <p className="text-[12px] text-[#71717A] mt-0.5 break-words">
             {t('legalWorkflowSubtitle')}
           </p>
           <div className="mt-2">

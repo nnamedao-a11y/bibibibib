@@ -92,9 +92,14 @@ export default function SecuritySettings() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6" data-testid="security-settings">
-      <div>
-        <h1 className="text-2xl font-bold text-zinc-900">{t('security')}</h1>
-        <p className="text-zinc-500">{t('settings')}</p>
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <ShieldCheck size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-[#18181B] leading-tight">{t('security')}</h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5">{t('settings')}</p>
+        </div>
       </div>
 
       <div className="bg-white rounded-2xl border border-zinc-200 p-6">

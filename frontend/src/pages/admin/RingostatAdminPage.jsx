@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import RingostatStatsPanel from '../../components/ringostat/RingostatStatsPanel';
+import { Phone as PhonePhosphor } from '@phosphor-icons/react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -258,9 +259,14 @@ const RingostatAdminPage = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="min-w-0">
-        <h1 className="text-2xl sm:text-3xl font-bold text-zinc-900 leading-tight">{t('ringostatOpsControl')}</h1>
-        <p className="text-sm text-zinc-500 mt-1">{t('adm_call_management_webhook_managers_and_logic')}</p>
+      <div className="flex items-start gap-3 min-w-0">
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <PhonePhosphor size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-[#18181B] leading-tight">{t('ringostatOpsControl')}</h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5">{t('adm_call_management_webhook_managers_and_logic')}</p>
+        </div>
       </div>
 
       {/* Health Cards — 2x2 on mobile, 4-col on lg+ */}

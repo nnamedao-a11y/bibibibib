@@ -21,6 +21,7 @@ import {
   Clock,
   CaretLeft,
   CaretRight,
+  ListBullets,
 } from '@phosphor-icons/react';
 import WhiteSelect from '../components/ui/WhiteSelect';
 
@@ -98,16 +99,19 @@ const ParserLogs = () => {
   return (
     <div data-testid="parser-logs-page">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
+      <div className="flex items-center gap-3 mb-6">
         <button
           onClick={() => navigate('/admin/parser')}
           className="p-2 hover:bg-[#F4F4F5] rounded-lg transition-colors"
         >
           <ArrowLeft size={20} />
         </button>
-        <div>
-          <h1 className="text-2xl font-bold text-[#18181B]">{t('parserLogsTitle')}</h1>
-          <p className="text-[#71717A]">{t('parserLogsSubtitle')}</p>
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <ListBullets size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-[#18181B] leading-tight">{t('parserLogsTitle')}</h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5">{t('parserLogsSubtitle')}</p>
         </div>
       </div>
 

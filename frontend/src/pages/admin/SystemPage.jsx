@@ -79,14 +79,14 @@ export default function SystemPage() {
       <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-4 bg-white border-b border-[#E4E4E7]">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#18181B] text-white flex items-center justify-center shrink-0">
-              <Wrench size={17} weight="regular" />
+            <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+              <Wrench size={20} weight="bold" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-[19px] sm:text-[22px] font-semibold tracking-tight text-[#18181B] leading-tight">
+              <h1 className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight">
                 {t('notifSystem') || 'System'}
               </h1>
-              <p className="text-[12.5px] sm:text-[13px] text-[#71717A] mt-0.5">
+              <p className="text-[12px] text-[#71717A] mt-0.5">
                 {t('adm3_7cc60ff3e9') || 'Pipelines, authentication, URLs and email transport.'}
               </p>
             </div>

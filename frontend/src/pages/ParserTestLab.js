@@ -212,14 +212,18 @@ const ParserTestLab = () => {
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
-            <Database size={28} />
-            {t('adm_parser_test_lab')}
-          </h1>
-          <p className="text-gray-600 mt-1">
-            {t('adm_vin_testing_through_all_parsing_mesh_sources')}
-          </p>
+        <div className="flex items-start gap-3 mb-8">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <Database size={20} weight="bold" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold text-[#18181B] leading-tight">
+              {t('adm_parser_test_lab')}
+            </h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5">
+              {t('adm_vin_testing_through_all_parsing_mesh_sources')}
+            </p>
+          </div>
         </div>
 
         {/* Search */}

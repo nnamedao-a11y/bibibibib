@@ -37,11 +37,16 @@ export default function AdminSettingsPage({ embedded = false }) {
   return (
     <div className={embedded ? '' : 'p-6 max-w-6xl mx-auto'}>
       {!embedded && (
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-[#18181B]">{t('settings')}</h1>
-          <p className="text-sm text-[#71717A] mt-1">
-            {t('adm_productionready_settings_only_what_is_actually_use')}
-          </p>
+        <div className="flex items-start gap-3 mb-6">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <Gear size={20} weight="bold" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold text-[#18181B] leading-tight">{t('settings')}</h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5">
+              {t('adm_productionready_settings_only_what_is_actually_use')}
+            </p>
+          </div>
         </div>
       )}
 

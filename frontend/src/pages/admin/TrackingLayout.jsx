@@ -164,18 +164,23 @@ export default function TrackingLayout() {
 
   return (
     <div className="space-y-4 sm:space-y-6" data-testid="tracking-layout">
-      {/* ── Page header — flat heading, не обёрнут в outer card ── */}
-      <div className="min-w-0">
-        <h1
-          data-testid="tracking-title"
-          className="text-xl sm:text-2xl md:text-3xl font-bold text-[#18181B] leading-tight"
-          style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}
-        >
-          {t('trackingHubTitle')}
-        </h1>
-        <p className="text-[13px] sm:text-sm text-[#71717A] mt-1 max-w-2xl leading-relaxed">
-          {t('trackingHubSubtitle')}
-        </p>
+      {/* ── Page header — unified PageHeader spec ── */}
+      <div className="flex items-start gap-3 min-w-0">
+        <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <Compass size={20} weight="bold" />
+        </div>
+        <div className="min-w-0">
+          <h1
+            data-testid="tracking-title"
+            className="text-2xl font-bold text-[#18181B] leading-tight"
+            style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}
+          >
+            {t('trackingHubTitle')}
+          </h1>
+          <p className="text-[12px] text-[#71717A] mt-0.5 max-w-2xl leading-relaxed">
+            {t('trackingHubSubtitle')}
+          </p>
+        </div>
       </div>
 
       {/* ── Health KPI strip — 2 cols on mobile, expand on bigger screens ── */}

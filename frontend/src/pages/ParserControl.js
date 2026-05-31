@@ -2268,40 +2268,45 @@ const ParserControl = () => {
     >
       {/* Header with freshness indicator — full-width-safe on mobile */}
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <h1
-            className="text-lg sm:text-2xl md:text-3xl font-bold tracking-tight text-[#18181B] leading-tight break-words"
-            style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}
-          >
-            {t('adm_vin_parser_control_center')}
-          </h1>
-          <p className="text-[11.5px] sm:text-sm text-[#71717A] mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-            <span>
-              {healthy}/{total} sources healthy
-            </span>
-            <CaretRight size={10} className="text-[#D4D4D8]" />
-            <span>polled every {POLL_INTERVAL / 1000}s</span>
-            {freshSeconds !== null && (
-              <>
-                <CaretRight size={10} className="text-[#D4D4D8]" />
-                <span
-                  className={`inline-flex items-center gap-1 ${
-                    freshStale ? 'text-amber-600 font-medium' : 'text-[#71717A]'
-                  }`}
-                  data-testid="freshness"
-                >
+        <div className="flex items-start gap-3 min-w-0 flex-1">
+          <div className="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center shrink-0">
+            <Browser size={20} weight="bold" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h1
+              className="text-2xl font-bold tracking-tight text-[#18181B] leading-tight break-words"
+              style={{ fontFamily: 'Mazzard, Mazzard H, Mazzard M, system-ui, sans-serif' }}
+            >
+              {t('adm_vin_parser_control_center')}
+            </h1>
+            <p className="text-[12px] text-[#71717A] mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              <span>
+                {healthy}/{total} sources healthy
+              </span>
+              <CaretRight size={10} className="text-[#D4D4D8]" />
+              <span>polled every {POLL_INTERVAL / 1000}s</span>
+              {freshSeconds !== null && (
+                <>
+                  <CaretRight size={10} className="text-[#D4D4D8]" />
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      freshStale
-                        ? 'bg-amber-500'
-                        : 'bg-emerald-500 animate-pulse'
+                    className={`inline-flex items-center gap-1 ${
+                      freshStale ? 'text-amber-600 font-medium' : 'text-[#71717A]'
                     }`}
-                  />
-                  Updated {freshSeconds}s ago
-                </span>
-              </>
-            )}
-          </p>
+                    data-testid="freshness"
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        freshStale
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-500 animate-pulse'
+                      }`}
+                    />
+                    Updated {freshSeconds}s ago
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
         </div>
         <button
           onClick={fetchOverview}

@@ -7,11 +7,11 @@
  *   four different products glued together. SectionTabs is the ONE source of
  *   truth — every page-level tab strip should use it.
  *
- * Design contract (the "black outline" standard):
- *   • Track:   bg #FAFAFA + 1px #E4E4E7 border, rounded-xl, p-1.
- *   • Active:  white background + 1.5px black outline (ring), black text, semibold.
- *   • Idle:    transparent, neutral text, hover -> black text.
- *   • Icons:   13–15px, weight matches state (fill on active, regular on idle).
+ * Design contract (the unified PageTabs pill standard):
+ *   • Track:   bg white + 1px #E4E4E7 border, rounded-2xl, p-1.
+ *   • Active:  bg #18181B (solid black) + white text, semibold.
+ *   • Idle:    transparent, neutral text, hover -> bg #FAFAFA + black text.
+ *   • Icons:   13–15px, bold weight on both states.
  *
  * Usage:
  *   <SectionTabs
@@ -54,7 +54,7 @@ export default function SectionTabs({
       role="tablist"
       aria-label={ariaLabel}
       className={classNames(
-        'inline-flex p-1 bg-[#FAFAFA] border border-[#E4E4E7] rounded-xl gap-1 max-w-full overflow-x-auto no-scrollbar',
+        'inline-flex p-1 bg-white border border-[#E4E4E7] rounded-2xl gap-1 max-w-full overflow-x-auto no-scrollbar',
         fullWidth && 'w-full',
         className,
       )}
@@ -73,17 +73,17 @@ export default function SectionTabs({
             data-testid={`${testIdPrefix}-${tab.id}`}
             disabled={tab.disabled}
             className={classNames(
-              'inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-black/10 disabled:opacity-40 disabled:cursor-not-allowed',
+              'inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-black/10 disabled:opacity-40 disabled:cursor-not-allowed',
               sizeClass,
               fullWidth && 'flex-1',
               active
-                ? 'bg-white text-[#18181B] font-semibold ring-1.5 ring-[#18181B] shadow-[0_0_0_1.5px_#18181B] hover:bg-white'
-                : 'bg-transparent text-[#52525B] hover:text-[#18181B] font-medium',
+                ? 'bg-[#18181B] text-white font-semibold hover:bg-black'
+                : 'bg-transparent text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#18181B] font-medium',
             )}
             style={{ fontFamily: 'inherit' }}
           >
             {Icon && (
-              <Icon size={iconSize} weight={active ? 'fill' : 'regular'} />
+              <Icon size={iconSize} weight="bold" />
             )}
             <span className="truncate">{tab.label}</span>
             {tab.badge != null && (
@@ -91,8 +91,8 @@ export default function SectionTabs({
                 className={classNames(
                   'ml-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-semibold',
                   active
-                    ? 'bg-[#18181B] text-white'
-                    : 'bg-[#E4E4E7] text-[#52525B]',
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#F4F4F5] text-[#52525B]',
                 )}
               >
                 {tab.badge}
@@ -158,7 +158,7 @@ export function OptionPillGroup({
             className={classNames(
               'px-3 py-2 rounded-xl text-[12.5px] sm:text-[13px] font-semibold uppercase tracking-wide transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-black/10',
               active
-                ? 'bg-white text-[#18181B] ring-1.5 ring-[#18181B] shadow-[0_0_0_1.5px_#18181B]'
+                ? 'bg-[#18181B] text-white hover:bg-black'
                 : 'bg-white text-[#71717A] border border-[#E4E4E7] hover:text-[#18181B] hover:border-[#A1A1AA]',
             )}
           >
